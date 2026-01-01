@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Điều anh muốn nói 💙</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<script>
+/* ===== HEART FLOAT EFFECT ===== */
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "💗";
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (14 + Math.random() * 18) + "px";
+    heart.style.animationDuration = (6 + Math.random() * 4) + "s";
+    heart.style.opacity = Math.random();
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 10000);
+}
+
+/* Start hearts after opening */
+document.getElementById("openBtn").addEventListener("click", () => {
+    setInterval(createHeart, 600);
+});
+</script>
+
+<body>
+
+<!-- OPENING -->
+<div id="opening">
+    <h1>💙 Nhấn để xem điều anh muốn nói…</h1>
+    <button id="openBtn">Mở ra nè 💌</button>
+</div>
+
+<audio id="music" loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<header>
+    <h2>Chúc mừng năm mới Em Bé của anh 🎉</h2>
+    <p>Gửi đến người anh yêu thương nhất</p>
+</header>
+
+<section class="letter">
+    <p>
+        Năm mới lại đến rồi em à.
+        Anh không mong những điều quá lớn lao,
+        chỉ mong mỗi ngày trôi qua, em luôn khỏe mạnh,
+        luôn mỉm cười và cảm thấy bình yên trong lòng.
+    </p>
+    <p>
+        Cảm ơn em vì đã đến bên anh,
+        vì đã làm cho những ngày bình thường
+        cũng trở nên dịu dàng và đáng nhớ hơn rất nhiều.
+        Có em, anh học được cách trân trọng,
+        cách yêu thương và cách kiên nhẫn hơn mỗi ngày.
+    </p>
+    <p>
+        Bước sang năm mới này,
+        anh mong mình vẫn được nắm tay em đi qua những niềm vui,
+        những khó khăn, và cả những khoảnh khắc rất đời thường.
+        Dù có chuyện gì xảy ra,
+        anh vẫn luôn ở đây bên em, chọn em và yêu em.
+    </p>
+    <p>
+        Cảm ơn em vì đã đến bên anh
+        và làm cho cuộc sống của anh trở nên dịu dàng hơn.
+        Năm mới này, anh vẫn muốn được ở cạnh em,
+        nắm tay em và cùng nhau đi thật lâu 💙 
+    </p>
+    <p class="hint">
+        ↓ Kéo xuống một chút nhé ↓
+    </p>
+</section>
+
+<!-- IMAGE ROTATION -->
+<section class="carousel-section">
+    <div class="carousel">
+        <span style="--i:1"><img src="hình/BJHH8977.JPG"></span>
+        <span style="--i:2"><img src="hình/IMG_E6567.JPG"></span>
+        <span style="--i:3"><img src="hình/IMG_E6664.JPG"></span>
+        <span style="--i:4"><img src="hình/PLJEE1893.JPG"></span>
+    </div>
+    
+</section>
+    
+<div id="loveText">Anh yêu em 💙</div>
+
+<footer>
+   <p>“Ở bên em, mọi khoảnh khắc đều là kỷ niệm.”</p>
+    <p class="love-line">Anh yêu em 💙</p>
+</footer>
+
+<script>
+let heartInterval = null;
+
+/* ===== HEART ===== */
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "💗";
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (14 + Math.random() * 18) + "px";
+    heart.style.animationDuration = (6 + Math.random() * 4) + "s";
+    heart.style.opacity = Math.random();
+
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 10000);
+}
+
+/* ===== START HEART WHEN REACH CAROUSEL ===== */
+const carouselSection = document.querySelector(".carousel-section");
+
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting && !heartInterval) {
+            heartInterval = setInterval(createHeart, 600);
+        }
+    });
+}, { threshold: 0.5 });
+
+observer.observe(carouselSection);
+
+/* ===== MUSIC SYNC (TIM BAY THEO NHẠC) ===== */
+const music = document.getElementById("music");
+
+
+/* ===== SHOW LOVE TEXT AFTER 1 ROTATION ===== */
+const carousel = document.querySelector(".carousel");
+setTimeout(() => {
+    document.getElementById("loveText").classList.add("show");
+}, 25000); // 1 vòng (phải trùng với thời gian animation CSS)
+
+
+
+/* ===== FADE-IN MUSIC ===== */
+function fadeInMusic(duration = 4000) {
+    music.volume = 0;
+    music.play();
+
+    let step = 0.02;
+    let interval = duration / (1 / step);
+
+    let fade = setInterval(() => {
+        if (music.volume < 0.4) {
+            music.volume = Math.min(music.volume + step, 0.4);
+        } else {
+            clearInterval(fade);
+        }
+    }, interval);
+}
+
+/* ===== OPEN BUTTON ===== */
+document.getElementById("openBtn").onclick = () => {
+    document.getElementById("opening").style.display = "none";
+    fadeInMusic(4000); // 4 giây fade-in
+
+};
+</script>
+
+
+</body>
+<audio id="music" loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+</html>
